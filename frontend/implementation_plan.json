@@ -1,0 +1,377 @@
+{
+    "project": {
+        "name": "Project Tracker",
+        "version": "1.0.0",
+        "totalDuration": "3 Weeks",
+        "totalEstimatedHours": 85,
+        "status": "pending"
+    },
+    "phases": [
+        {
+            "id": "phase-1",
+            "name": "Foundation & UI Architecture",
+            "description": "Establish repository structure, development standards, and core frontend scaffolding aligned with the Project Tracker API contract.",
+            "duration": "1 Week",
+            "estimatedHours": 25,
+            "status": "completed",
+            "deliverables": [
+                "Vite + React + TypeScript Scaffold",
+                "Backend API Integration (FastAPI)",
+                "Development Environment Configuration"
+            ],
+            "successCriteria": [
+                "Vite development server runs without errors",
+                "FastAPI backend is accessible for integration",
+                "Project directory structure follows modular patterns"
+            ],
+            "tasks": [
+                {
+                    "id": "task-1.1",
+                    "name": "Project Scaffolding & Standards",
+                    "description": "Initialize frontend and verify backend connectivity.",
+                    "sprint": "Sprint 1",
+                    "week": "Week 1",
+                    "estimatedHours": 10,
+                    "status": "completed",
+                    "priority": "critical",
+                    "dependencies": [],
+                    "successCriteria": [
+                        "React app bootstrapped with Vite",
+                        "Typescript configured for the project"
+                    ],
+                    "subtasks": [
+                        {
+                            "id": "subtask-1.1.1",
+                            "name": "React Initialization",
+                            "description": "Initialize React application with Vite and TypeScript.",
+                            "estimatedHours": 4,
+                            "status": "completed",
+                            "dependencies": [],
+                            "outputs": [
+                                "package.json",
+                                "vite.config.ts"
+                            ]
+                        },
+                        {
+                            "id": "subtask-1.1.2",
+                            "name": "Backend Alignment",
+                            "description": "Verify existing FastAPI backend endpoints and health.",
+                            "estimatedHours": 6,
+                            "status": "completed",
+                            "dependencies": [],
+                            "outputs": [
+                                "API documentation review"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "phase-2",
+            "name": "Frontend Infrastructure & UI Kit",
+            "description": "Setup styling framework and core API communication layer.",
+            "duration": "0.5 Weeks",
+            "estimatedHours": 20,
+            "status": "completed",
+            "deliverables": [
+                "Tailwind CSS Integration",
+                "API Client & Type Definitions",
+                "Core UI Components (Button, Modal, Card)"
+            ],
+            "successCriteria": [
+                "Tailwind CSS is functional with theme tokens",
+                "API client handles 404/400 errors according to contract",
+                "Reusable UI components are documented and tested"
+            ],
+            "tasks": [
+                {
+                    "id": "task-2.1",
+                    "name": "Styling & Component Library",
+                    "description": "Integrate Tailwind CSS and build atomic UI components.",
+                    "sprint": "Sprint 1",
+                    "week": "Week 1",
+                    "estimatedHours": 10,
+                    "status": "completed",
+                    "priority": "high",
+                    "dependencies": [
+                        "phase-1"
+                    ],
+                    "successCriteria": [
+                        "Consistent theme applied",
+                        "Components are accessible and responsive"
+                    ],
+                    "subtasks": [
+                        {
+                            "id": "subtask-2.1.1",
+                            "name": "Tailwind Installation",
+                            "description": "Configure Tailwind CSS with custom color palette matching PRD brand.",
+                            "estimatedHours": 4,
+                            "status": "completed",
+                            "dependencies": [],
+                            "outputs": [
+                                "tailwind.config.js"
+                            ]
+                        },
+                        {
+                            "id": "subtask-2.1.2",
+                            "name": "Atomic Components",
+                            "description": "Build Button, Card, and Spinner components.",
+                            "estimatedHours": 6,
+                            "status": "completed",
+                            "dependencies": [],
+                            "outputs": [
+                                "src/components/ui/"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "task-2.2",
+                    "name": "Data Fetching Layer",
+                    "description": "Implement robust API client and custom hooks.",
+                    "sprint": "Sprint 2",
+                    "week": "Week 2",
+                    "estimatedHours": 10,
+                    "status": "completed",
+                    "priority": "critical",
+                    "dependencies": [
+                        "task-1.1"
+                    ],
+                    "successCriteria": [
+                        "API client supports idempotency for archive endpoint",
+                        "Strict TypeScript types for project responses"
+                    ],
+                    "subtasks": [
+                        {
+                            "id": "subtask-2.2.1",
+                            "name": "API Client Configuration",
+                            "description": "Setup Axios/Fetch instance with interceptors for error handling.",
+                            "estimatedHours": 5,
+                            "status": "completed",
+                            "dependencies": [],
+                            "outputs": [
+                                "src/api/client.ts"
+                            ]
+                        },
+                        {
+                            "id": "subtask-2.2.2",
+                            "name": "Custom Storage/State Hooks",
+                            "description": "Create useProjects and useArchive hooks for state management.",
+                            "estimatedHours": 5,
+                            "status": "completed",
+                            "dependencies": [],
+                            "outputs": [
+                                "src/hooks/useProjects.ts"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "phase-3",
+            "name": "User Experience & Features",
+            "description": "Develop the project management dashboard and archive workflow.",
+            "duration": "1 Week",
+            "estimatedHours": 25,
+            "status": "completed",
+            "deliverables": [
+                "Project Management Dashboard",
+                "Idempotent Archive Flow",
+                "Success/Error Notification System"
+            ],
+            "successCriteria": [
+                "Active projects can be archived with confirmation",
+                "Archived projects display proper status and prevent re-archiving in UI",
+                "UI remains consistent during network failures"
+            ],
+            "tasks": [
+                {
+                    "id": "task-3.1",
+                    "name": "Project Dashboard",
+                    "description": "Implement the main project list view.",
+                    "sprint": "Sprint 2",
+                    "week": "Week 2",
+                    "estimatedHours": 12,
+                    "status": "completed",
+                    "priority": "critical",
+                    "dependencies": [
+                        "phase-2"
+                    ],
+                    "successCriteria": [
+                        "List displays both active and archived projects",
+                        "Archived projects are visually distinct as per PRD"
+                    ],
+                    "subtasks": [
+                        {
+                            "id": "subtask-3.1.1",
+                            "name": "Project List Component",
+                            "description": "Create main grid layout for projects.",
+                            "estimatedHours": 6,
+                            "status": "completed",
+                            "dependencies": [],
+                            "outputs": [
+                                "src/components/ProjectList.tsx"
+                            ]
+                        },
+                        {
+                            "id": "subtask-3.1.2",
+                            "name": "Status Conditional Rendering",
+                            "description": "Apply specific themes and labels for archived states.",
+                            "estimatedHours": 6,
+                            "status": "completed",
+                            "dependencies": [],
+                            "outputs": [
+                                "UI State Logic"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "task-3.2",
+                    "name": "Archive Workflow",
+                    "description": "Implement the archive action with safety checks.",
+                    "sprint": "Sprint 2",
+                    "week": "Week 3",
+                    "estimatedHours": 13,
+                    "status": "completed",
+                    "priority": "critical",
+                    "dependencies": [
+                        "task-3.1"
+                    ],
+                    "successCriteria": [
+                        "Modal confirmation prevents accidental clicks",
+                        "Archive action is disabled while in-flight"
+                    ],
+                    "subtasks": [
+                        {
+                            "id": "subtask-3.2.1",
+                            "name": "Confirmation Dialogue",
+                            "description": "Build accessible modal for irreversible action confirmation.",
+                            "estimatedHours": 7,
+                            "status": "completed",
+                            "dependencies": [],
+                            "outputs": [
+                                "src/components/ArchiveModal.tsx"
+                            ]
+                        },
+                        {
+                            "id": "subtask-3.2.2",
+                            "name": "Notification Feedback",
+                            "description": "Add toast notifications for success and error cases.",
+                            "estimatedHours": 6,
+                            "status": "completed",
+                            "dependencies": [],
+                            "outputs": [
+                                "src/components/Toast.tsx"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "phase-4",
+            "name": "Quality Assurance & Production Readiness",
+            "description": "Implement testing suite and final polish for enterprise readiness.",
+            "duration": "0.5 Weeks",
+            "estimatedHours": 15,
+            "status": "completed",
+            "deliverables": [
+                "Testing Report",
+                "Accessibility Audit",
+                "Production Optimized Build"
+            ],
+            "successCriteria": [
+                "Zero critical console errors",
+                "All user flows verified via E2E tests",
+                "Keyboard focus trapping in modals is verified"
+            ],
+            "tasks": [
+                {
+                    "id": "task-4.1",
+                    "name": "Automated Testing Suite",
+                    "description": "Write and execute unit and integration tests.",
+                    "sprint": "Sprint 3",
+                    "week": "Week 3",
+                    "estimatedHours": 10,
+                    "status": "completed",
+                    "priority": "high",
+                    "dependencies": [
+                        "phase-3"
+                    ],
+                    "successCriteria": [
+                        "100% pass rate for critical user journeys",
+                        "Idempotency handler verified in integration tests"
+                    ],
+                    "subtasks": [
+                        {
+                            "id": "subtask-4.1.1",
+                            "name": "Component Testing",
+                            "description": "Test Modal and Card behaviors using React Testing Library.",
+                            "estimatedHours": 5,
+                            "status": "completed",
+                            "dependencies": [],
+                            "outputs": [
+                                "src/tests/components/"
+                            ]
+                        },
+                        {
+                            "id": "subtask-4.1.2",
+                            "name": "E2E Testing",
+                            "description": "Implement full archive flow test with Playwright.",
+                            "estimatedHours": 5,
+                            "status": "completed",
+                            "dependencies": [],
+                            "outputs": [
+                                "tests/e2e/archive.spec.ts"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "task-4.2",
+                    "name": "Final Hardening",
+                    "description": "Audit accessibility and performance.",
+                    "sprint": "Sprint 3",
+                    "week": "Week 3",
+                    "estimatedHours": 5,
+                    "status": "completed",
+                    "priority": "medium",
+                    "dependencies": [
+                        "task-4.1"
+                    ],
+                    "successCriteria": [
+                        "WCAG 2.1 compliance for main flows",
+                        "Optimized Lighthouse score > 90"
+                    ],
+                    "subtasks": [
+                        {
+                            "id": "subtask-4.2.1",
+                            "name": "A11y Audit",
+                            "description": "Review ARIA labels and focus management.",
+                            "estimatedHours": 3,
+                            "status": "completed",
+                            "dependencies": [],
+                            "outputs": [
+                                "Audit Report"
+                            ]
+                        },
+                        {
+                            "id": "subtask-4.2.2",
+                            "name": "Production Build",
+                            "description": "Verify build artifacts and deployment configuration.",
+                            "estimatedHours": 2,
+                            "status": "completed",
+                            "dependencies": [],
+                            "outputs": [
+                                "dist/"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
